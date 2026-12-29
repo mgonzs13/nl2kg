@@ -19,8 +19,7 @@ from rclpy.action import ActionClient
 from rclpy.callback_groups import ReentrantCallbackGroup
 
 from nl2kg_msgs.action import NL2KG
-from whisper_msgs.action import STT
-from audio_common_msgs.action import TTS
+from audio_common_msgs.action import STT, TTS
 
 
 class NL2KGHRINode(Node):
@@ -86,7 +85,7 @@ class NL2KGHRINode(Node):
         goal_handle.get_result_async().add_done_callback(self._on_stt_result)
 
     def _on_stt_result(self, future) -> None:
-        text = future.result().result.text.strip()
+        text = future.result().result.transcription.text.strip()
         if not text:
             self._busy = False
             return
